@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumio ExamPlan</title>
+<style>
+:root{--bg:#0f1220;--card:#181c30;--line:#2a3050;--tx:#e8ecff;--mut:#9aa3c7;--acc:#7c8cff;--ok:#4cd6a0;--warn:#ffb454}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:22px}h1 span{color:var(--acc)}header p{margin:0;color:var(--mut)}
+nav{display:flex;gap:8px;padding:12px 28px}nav button{background:none;border:1px solid var(--line);color:var(--mut);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit}
+nav button.on{background:var(--acc);color:#0b0e1c;border-color:var(--acc);font-weight:600}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;padding:0 28px 40px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:block;color:var(--mut);font-size:13px;margin:10px 0 4px}
+input,textarea,select{width:100%;background:#0f1328;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+textarea{min-height:92px;resize:vertical}.row{display:flex;gap:10px}.row>*{flex:1}
+.exam{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#141830}
+.btn{background:var(--acc);color:#0b0e1c;border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:none;color:var(--tx);border:1px solid var(--line)}.btn.small{padding:5px 9px;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.day h3{margin:0 0 8px;font-size:14px}.day h3 small{color:var(--mut);font-weight:400}
+.chip{display:block;border-left:4px solid var(--c,#7c8cff);background:#10142a;border-radius:6px;padding:6px 8px;margin:5px 0;font-size:13px}
+.chip b{display:block}.chip i{color:var(--mut);font-style:normal}.rest{color:var(--mut);font-size:13px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.pill{background:#10142a;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.pill b{display:block;font-size:18px}.warn{background:#2a2112;border:1px solid #5a4217;color:var(--warn);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14px}
+.big{font-size:34px;font-weight:700}.ok{color:var(--ok)}.bad{color:var(--warn)}.hidden{display:none}
+footer{padding:0 28px 30px;color:var(--mut);font-size:13px}
+@media print{body{background:#fff;color:#000}header p,nav,.form,.btns,footer{display:none}main{display:block}.day,.card{border:1px solid #999;background:#fff;color:#000;break-inside:avoid}.chip{background:#f3f3f3}.pill{background:#fff;color:#000}}
+</style></head><body>
+<header><h1>Lumio <span>ExamPlan</span></h1><p>Turn your exam dates and weak topics into a day-by-day study plan. Everything stays in this page.</p></header>
+<nav><button id="tabPlan" class="on">Study plan</button><button id="tabGrade">Grade target</button></nav>
+
+<main id="planView">
+<section class="form card"><div class="row"><div><label>Start date</label><input type="date" id="start"></div><div><label>Study hours per day</label><input type="number" id="hours" min="0.5" max="14" step="0.5" value="3"></div></div>
+<div class="row"><div><label>Session start time (for calendar file)</label><input type="time" id="time" value="18:00"></div><div><label>Rest days</label><select id="rest"><option value="">None</option><option value="0">Sunday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="5,6">Friday and Saturday</option><option value="0,6">Saturday and Sunday</option></select></div></div>
+<h3 style="margin:16px 0 0">Exams</h3><div id="exams"></div>
+<div class="btns"><button class="btn ghost" id="addExam">+ Add exam</button> <button class="btn ghost" id="demo">Load example</button> <button class="btn ghost" id="clear">Clear</button></div>
+<p class="rest" style="margin-bottom:0">Topics: one per line, then a comma and your confidence from 1 (weak) to 5 (strong). Example: <code>Integrals, 2</code></p></section>
+<section><div id="out"></div></section>
+</main>
+
+<main id="gradeView" class="hidden"><section class="card"><h3 style="margin-top:0">What do I need on the final?</h3>
+<p class="rest">Enter each graded part (weight % and your score %), the weight of the final, and the grade you want.</p><div id="parts"></div>
+<button class="btn ghost small" id="addPart">+ Add graded part</button>
+<div class="row"><div><label>Final exam weight (%)</label><input type="number" id="fw" value="40"></div><div><label>Target overall grade (%)</label><input type="number" id="tg" value="85"></div></div></section>
+<section class="card"><div id="gout"></div></section></main>
+<footer>Runs offline in your browser. Nothing is uploaded. Plans are a starting point, not a guarantee. MIT licence.</footer>
+<script src="src/plan.js"></script>
+<script>
+var P=ExamPlan,$=function(i){return document.getElementById(i)},COL=['#7c8cff','#4cd6a0','#ffb454','#ff7a9c','#5cc8ff','#c79bff'],KEY='lumio-examplan-v1';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function addExam(n,d,t){var el=document.createElement('div');el.className='exam';el.innerHTML='<div class="row"><div><label>Exam name</label><input class="en" value="'+esc(n||'')+'"></div><div><label>Date</label><input class="ed" type="date" value="'+esc(d||'')+'"></div></div><label>Topics</label><textarea class="et" placeholder="Topic, confidence 1-5">'+esc(t||'')+'</textarea><button class="btn ghost small rm">Remove exam</button>';el.querySelector('.rm').onclick=function(){el.remove();render()};el.addEventListener('input',render);$('exams').appendChild(el)}
+function read(){var ex=[].map.call(document.querySelectorAll('.exam'),function(e){return{name:e.querySelector('.en').value.trim()||'Exam',date:e.querySelector('.ed').value,text:e.querySelector('.et').value}});return{start:$('start').value||todayISO(),hours:parseFloat($('hours').value)||0,time:$('time').value||'18:00',rest:$('rest').value,exams:ex}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var last=null;
+function render(){var s=read();var o=$('out');
+ if(!s.exams.length){o.innerHTML='<div class="card">Add an exam to start.</div>';last=null;return}
+ var plan;try{plan=P.buildPlan({today:s.start,hoursPerDay:s.hours,restWeekdays:s.rest?s.rest.split(',').map(Number):[],exams:s.exams.map(function(e){return{name:e.name,date:e.date,topics:P.parseTopics(e.text)}})})}catch(e){o.innerHTML='<div class="warn">'+esc(e.message)+'</div>';return}
+ save(s);last={plan:plan,time:s.time};var col={};plan.summary.forEach(function(x,i){col[x.exam]=COL[i%COL.length]});
+ var h='<div class="sum">',tot=0,pl=0;plan.summary.forEach(function(x){tot+=x.need;pl+=x.planned});
+ h+='<div class="pill"><b>'+(pl*plan.blockMinutes/60).toFixed(1).replace(/\.0$/,'')+' h</b>planned</div><div class="pill"><b class="'+(pl>=tot?'ok':'bad')+'">'+(tot?Math.round(pl/tot*100):0)+'%</b>of needed time covered</div><div class="pill"><b>'+plan.days.filter(function(d){return d.blocks.length}).length+'</b>study days</div></div>';
+ plan.warnings.forEach(function(w){h+='<div class="warn">'+esc(w)+'</div>'});
+ h+='<p class="btns"><button class="btn" id="ics">Download calendar file (.ics)</button> <button class="btn ghost" id="print">Print</button></p><div class="days">';
+ plan.days.forEach(function(d){var dt=new Date(d.date+'T00:00:00Z'),nm=dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  h+='<div class="day"><h3>'+nm+' <small>'+(d.blocks.length?(d.blocks.length*plan.blockMinutes/60).toFixed(1).replace(/\.0$/,'')+' h':'')+'</small></h3>';
+  if(!d.blocks.length)h+='<div class="rest">Rest</div>';
+  P.compactDay(d).forEach(function(c){h+='<span class="chip" style="--c:'+col[c.exam]+'"><b>'+(c.kind==='review'?'Review: ':'')+esc(c.topic)+'</b><i>'+esc(c.exam)+' &middot; '+(c.count*plan.blockMinutes)+' min</i></span>'});
+  h+='</div>'});
+ o.innerHTML=h+'</div>';$('ics').onclick=dl;$('print').onclick=function(){window.print()}}
+function dl(){if(!last)return;var t=P.toICS(last.plan,{startTime:last.time,stamp:new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='exam-plan.ics';a.click()}
+function load(){var s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}$('exams').innerHTML='';if(s&&s.exams&&s.exams.length){$('start').value=s.start||todayISO();$('hours').value=s.hours||3;$('time').value=s.time||'18:00';$('rest').value=s.rest||'';s.exams.forEach(function(e){addExam(e.name,e.date,e.text)})}else{$('start').value=todayISO();addExam()}render()}
+function plus(n){var d=new Date(P.parseISO($('start').value||todayISO())+n*86400000);return P.fmtISO(d.getTime())}
+$('addExam').onclick=function(){addExam();render()};$('clear').onclick=function(){$('exams').innerHTML='';addExam();render()};
+$('demo').onclick=function(){$('exams').innerHTML='';$('hours').value=3;addExam('Calculus II',plus(12),'Limits and continuity, 4\nDerivatives, 3\nIntegration techniques, 1\nSeries, 2\nDifferential equations, 1');addExam('Organic Chemistry',plus(17),'Nomenclature, 4\nStereochemistry, 2\nSN1 and SN2, 2\nSpectroscopy, 1');addExam('Intro to Psychology',plus(9),'Memory, 3\nLearning theories, 2\nResearch methods, 4');render()};
+['start','hours','time','rest'].forEach(function(i){$(i).addEventListener('input',render)});
+$('tabPlan').onclick=function(){tab(1)};$('tabGrade').onclick=function(){tab(0)};
+function tab(p){$('planView').classList.toggle('hidden',!p);$('gradeView').classList.toggle('hidden',!!p);$('tabPlan').classList.toggle('on',!!p);$('tabGrade').classList.toggle('on',!p)}
+function addPart(w,s){var e=document.createElement('div');e.className='row';e.innerHTML='<div><label>Weight %</label><input class="pw" type="number" value="'+(w==null?'':w)+'"></div><div><label>Your score %</label><input class="ps" type="number" value="'+(s==null?'':s)+'"></div>';e.addEventListener('input',grade);$('parts').appendChild(e)}
+function grade(){var parts=[].map.call(document.querySelectorAll('#parts .row'),function(r){return{weight:parseFloat(r.querySelector('.pw').value),score:parseFloat(r.querySelector('.ps').value)}}).filter(function(p){return !isNaN(p.weight)&&!isNaN(p.score)});
+ var r=P.gradeNeeded(parts,parseFloat($('fw').value),parseFloat($('tg').value)),h;
+ if(r.needed===null)h='<div class="warn">'+esc(r.note)+'</div>';else{h='<div class="big '+(r.possible?'ok':'bad')+'">'+r.needed+'%</div><p>'+(r.possible?'needed on the final to reach your target.':'is above 100%, so this target is out of reach with these weights.')+(r.needed<=0?' You already have enough, even with 0 on the final.':'')+'</p>';if(r.note)h+='<div class="warn">'+esc(r.note)+'</div>'}
+ $('gout').innerHTML=h}
+$('addPart').onclick=function(){addPart()};$('fw').oninput=$('tg').oninput=grade;addPart(30,78);addPart(30,84);grade();
+load();
+</script></body></html>
