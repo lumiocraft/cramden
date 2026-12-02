@@ -56,7 +56,7 @@ function read(){var ex=[].map.call(document.querySelectorAll('.exam'),function(e
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 var last=null;
 function render(){var s=read();var o=$('out');
- if(!s.exams.length){o.innerHTML='<div class="card">Add an exam to start.</div>';last=null;return}
+ if(!s.exams.length||s.exams.every(function(e){return (e.name||'Exam')==='Exam'&&!e.date&&!(e.text||'').trim()})){o.innerHTML='<div class="card">Fill in an exam name, date and topics on the left, or press <b>Load example</b> to see a finished plan.</div>';last=null;return}
  var plan;try{plan=P.buildPlan({today:s.start,hoursPerDay:s.hours,restWeekdays:s.rest?s.rest.split(',').map(Number):[],exams:s.exams.map(function(e){return{name:e.name,date:e.date,topics:P.parseTopics(e.text)}})})}catch(e){o.innerHTML='<div class="warn">'+esc(e.message)+'</div>';return}
  save(s);last={plan:plan,time:s.time};var col={};plan.summary.forEach(function(x,i){col[x.exam]=COL[i%COL.length]});
  var h='<div class="sum">',tot=0,pl=0;plan.summary.forEach(function(x){tot+=x.need;pl+=x.planned});
