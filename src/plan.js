@@ -1,4 +1,4 @@
-/* Lumio Cramden core. Pure functions, no DOM, no network. Works in browsers and Node. */
+/* Cramden core. Pure functions, no DOM, no network. Works in browsers and Node. */
 (function (root) {
   'use strict';
 
@@ -156,7 +156,7 @@
     var stamp = opts.stamp || '20260101T000000Z';
     var sm = /^(\d{1,2}):(\d{2})$/.exec(start);
     var minutes = sm ? (+sm[1]) * 60 + (+sm[2]) : 18 * 60;
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lumio//Cramden//EN', 'CALSCALE:GREGORIAN'];
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cramden//EN', 'CALSCALE:GREGORIAN'];
     var n = 0;
     plan.days.forEach(function (day) {
       var cur = minutes;

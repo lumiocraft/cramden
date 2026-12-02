@@ -1,4 +1,4 @@
-# Lumio Cramden
+# Cramden
 
 [![ci](https://github.com/lumiocraft/cramden/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/cramden/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE) ![offline](https://img.shields.io/badge/runs-offline-brightgreen) ![no account](https://img.shields.io/badge/account-none-lightgrey)
 
