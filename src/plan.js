@@ -1,4 +1,4 @@
-/* Lumio ExamPlan core. Pure functions, no DOM, no network. Works in browsers and Node. */
+/* Lumio Cramden core. Pure functions, no DOM, no network. Works in browsers and Node. */
 (function (root) {
   'use strict';
 
@@ -156,7 +156,7 @@
     var stamp = opts.stamp || '20260101T000000Z';
     var sm = /^(\d{1,2}):(\d{2})$/.exec(start);
     var minutes = sm ? (+sm[1]) * 60 + (+sm[2]) : 18 * 60;
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lumio//ExamPlan//EN', 'CALSCALE:GREGORIAN'];
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lumio//Cramden//EN', 'CALSCALE:GREGORIAN'];
     var n = 0;
     plan.days.forEach(function (day) {
       var cur = minutes;
@@ -166,7 +166,7 @@
         var f = function (m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + (mm < 10 ? '0' : '') + mm + '00'; };
         if (cur + dur > 24 * 60) return; // would run past midnight; skip rather than write a wrong time
         n++;
-        lines.push('BEGIN:VEVENT', 'UID:examplan-' + d + '-' + n + '@lumio', 'DTSTAMP:' + stamp,
+        lines.push('BEGIN:VEVENT', 'UID:cramden-' + d + '-' + n + '@lumio', 'DTSTAMP:' + stamp,
           'DTSTART:' + d + 'T' + f(cur), 'DTEND:' + d + 'T' + f(cur + dur),
           'SUMMARY:' + icsEscape((it.kind === 'review' ? 'Review: ' : 'Study: ') + it.topic + ' (' + it.exam + ')'), 'END:VEVENT');
         cur += dur;
@@ -192,5 +192,5 @@
   }
 
   var api = { MAX_DAYS: MAX_DAYS, parseISO: parseISO, fmtISO: fmtISO, parseTopics: parseTopics, studyNeed: studyNeed, buildPlan: buildPlan, compactDay: compactDay, toICS: toICS, gradeNeeded: gradeNeeded };
-  if (typeof module === 'object' && module.exports) module.exports = api; else root.ExamPlan = api;
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.Cramden = api;
 })(typeof self !== 'undefined' ? self : this);

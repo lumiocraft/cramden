@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lumio ExamPlan</title>
+<title>Lumio Cramden</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f0a63c'/%3E%3Crect x='7' y='8' width='18' height='4' fill='%231a0f05'/%3E%3Crect x='7' y='15' width='12' height='4' fill='%231a0f05'/%3E%3Crect x='7' y='22' width='15' height='3' fill='%231a0f05'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;accent-color:var(--acc);--bg:#1c1b19;--card:#262421;--line:#403c36;--tx:#f1ede6;--mut:#a69f94;--acc:#f0a63c;--ok:#6fd08c;--warn:#ffb454}
@@ -28,7 +28,7 @@ textarea{min-height:92px;resize:vertical}.row{display:flex;gap:10px}.row>*{flex:
 footer{padding:0 28px 30px;color:var(--mut);font-size:13px}
 @media print{body{background:#fff;color:#000}header p,nav,.form,.btns,footer{display:none}main{display:block}.day,.card{border:1px solid #999;background:#fff;color:#000;break-inside:avoid}.chip{background:#f3f3f3}.pill{background:#fff;color:#000}}
 </style></head><body>
-<header><h1>Lumio <span>ExamPlan</span></h1><p>Turn your exam dates and weak topics into a day-by-day study plan. Everything stays in this page.</p></header>
+<header><h1>Lumio <span>Cramden</span></h1><p>Turn your exam dates and weak topics into a day-by-day study plan. Everything stays in this page.</p></header>
 <nav><button id="tabPlan" class="on">Study plan</button><button id="tabGrade">Grade target</button></nav>
 
 <main id="planView">
@@ -48,7 +48,7 @@ footer{padding:0 28px 30px;color:var(--mut);font-size:13px}
 <footer>Runs offline in your browser. Nothing is uploaded. Plans are a starting point, not a guarantee. MIT licence.</footer>
 <script src="src/plan.js"></script>
 <script>
-var P=ExamPlan,$=function(i){return document.getElementById(i)},COL=['#f0a63c','#6fd08c','#ff7a6b','#e8e36a','#b8e86a','#d9a066'],KEY='lumio-examplan-v1';
+var P=Cramden,$=function(i){return document.getElementById(i)},COL=['#f0a63c','#6fd08c','#ff7a6b','#e8e36a','#b8e86a','#d9a066'],KEY='lumio-cramden-v1';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function todayISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function addExam(n,d,t){var el=document.createElement('div');el.className='exam';el.innerHTML='<div class="row"><div><label>Exam name</label><input class="en" value="'+esc(n||'')+'"></div><div><label>Date</label><input class="ed" type="date" value="'+esc(d||'')+'"></div></div><label>Topics</label><textarea class="et" placeholder="Topic, confidence 1-5">'+esc(t||'')+'</textarea><button class="btn ghost small rm">Remove exam</button>';el.querySelector('.rm').onclick=function(){el.remove();render()};el.addEventListener('input',render);$('exams').appendChild(el)}

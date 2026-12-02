@@ -1,6 +1,6 @@
-# Lumio ExamPlan
+# Lumio Cramden
 
-[![ci](https://github.com/lumiocraft/lumio-examplan/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-examplan/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE) ![offline](https://img.shields.io/badge/runs-offline-brightgreen) ![no account](https://img.shields.io/badge/account-none-lightgrey)
+[![ci](https://github.com/lumiocraft/cramden/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/cramden/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE) ![offline](https://img.shields.io/badge/runs-offline-brightgreen) ![no account](https://img.shields.io/badge/account-none-lightgrey)
 
 Tell it your exam dates, your topics and how sure you feel about each one. It builds a day-by-day study plan that spends more time on weak topics, serves the nearest exam first, ends with review days, and exports to your calendar. A second tab answers "what do I need on the final to get X?".
 
