@@ -166,7 +166,7 @@
         var f = function (m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + (mm < 10 ? '0' : '') + mm + '00'; };
         if (cur + dur > 24 * 60) return; // would run past midnight; skip rather than write a wrong time
         n++;
-        lines.push('BEGIN:VEVENT', 'UID:cramden-' + d + '-' + n + '@lumio', 'DTSTAMP:' + stamp,
+        lines.push('BEGIN:VEVENT', 'UID:cramden-' + d + '-' + n + '@lumiocraft.github.io', 'DTSTAMP:' + stamp,
           'DTSTART:' + d + 'T' + f(cur), 'DTEND:' + d + 'T' + f(cur + dur),
           'SUMMARY:' + icsEscape((it.kind === 'review' ? 'Review: ' : 'Study: ') + it.topic + ' (' + it.exam + ')'), 'END:VEVENT');
         cur += dur;

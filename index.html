@@ -48,7 +48,7 @@ footer{padding:0 28px 30px;color:var(--mut);font-size:13px}
 <footer>Runs offline in your browser. Nothing is uploaded. Plans are a starting point, not a guarantee. MIT licence. Made by Lumiocraft - <a href="https://github.com/lumiocraft" style="color:inherit">https://github.com/lumiocraft</a></footer>
 <script src="src/plan.js"></script>
 <script>
-var P=Cramden,$=function(i){return document.getElementById(i)},COL=['#f0a63c','#6fd08c','#ff7a6b','#e8e36a','#b8e86a','#d9a066'],KEY='lumio-cramden-v1';
+var P=Cramden,$=function(i){return document.getElementById(i)},COL=['#f0a63c','#6fd08c','#ff7a6b','#e8e36a','#b8e86a','#d9a066'],KEY='cramden-v1',OLDKEY='lumio-cramden-v1';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function todayISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function addExam(n,d,t){var el=document.createElement('div');el.className='exam';el.innerHTML='<div class="row"><div><label>Exam name</label><input class="en" value="'+esc(n||'')+'"></div><div><label>Date</label><input class="ed" type="date" value="'+esc(d||'')+'"></div></div><label>Topics</label><textarea class="et" placeholder="Topic, confidence 1-5">'+esc(t||'')+'</textarea><button class="btn ghost small rm">Remove exam</button>';el.querySelector('.rm').onclick=function(){el.remove();render()};el.addEventListener('input',render);$('exams').appendChild(el)}
@@ -70,7 +70,7 @@ function render(){var s=read();var o=$('out');
   h+='</div>'});
  o.innerHTML=h+'</div>';$('ics').onclick=dl;$('print').onclick=function(){window.print()}}
 function dl(){if(!last)return;var t=P.toICS(last.plan,{startTime:last.time,stamp:new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='exam-plan.ics';a.click()}
-function load(){var s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}$('exams').innerHTML='';if(s&&s.exams&&s.exams.length){$('start').value=s.start||todayISO();$('hours').value=s.hours||3;$('time').value=s.time||'18:00';$('rest').value=s.rest||'';s.exams.forEach(function(e){addExam(e.name,e.date,e.text)})}else{$('start').value=todayISO();addExam()}render()}
+function load(){try{if(localStorage.getItem(KEY)===null){var o=localStorage.getItem(OLDKEY);if(o!==null)localStorage.setItem(KEY,o)}}catch(e){}var s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}$('exams').innerHTML='';if(s&&s.exams&&s.exams.length){$('start').value=s.start||todayISO();$('hours').value=s.hours||3;$('time').value=s.time||'18:00';$('rest').value=s.rest||'';s.exams.forEach(function(e){addExam(e.name,e.date,e.text)})}else{$('start').value=todayISO();addExam()}render()}
 function plus(n){var d=new Date(P.parseISO($('start').value||todayISO())+n*86400000);return P.fmtISO(d.getTime())}
 $('addExam').onclick=function(){addExam();render()};$('clear').onclick=function(){$('exams').innerHTML='';addExam();render()};
 $('demo').onclick=function(){$('exams').innerHTML='';$('hours').value=3;addExam('Calculus II',plus(12),'Limits and continuity, 4\nDerivatives, 3\nIntegration techniques, 1\nSeries, 2\nDifferential equations, 1');addExam('Organic Chemistry',plus(17),'Nomenclature, 4\nStereochemistry, 2\nSN1 and SN2, 2\nSpectroscopy, 1');addExam('Intro to Psychology',plus(9),'Memory, 3\nLearning theories, 2\nResearch methods, 4');render()};
