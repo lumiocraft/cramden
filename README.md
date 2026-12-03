@@ -4,7 +4,7 @@
 
 Tell it your exam dates, your topics and how sure you feel about each one. It builds a day-by-day study plan that spends more time on weak topics, serves the nearest exam first, ends with review days, and exports to your calendar. A second tab answers "what do I need on the final to get X?".
 
-One page, no install, no account, nothing uploaded. Open `index.html`.
+One page, no install, no account, nothing uploaded. [Open it in a browser](https://lumiocraft.github.io/cramden/) or open `index.html` from a download.
 
 ![study plan](docs/plan.svg)
 
